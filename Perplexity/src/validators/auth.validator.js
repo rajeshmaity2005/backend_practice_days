@@ -12,7 +12,7 @@ export function validate(req, res, next) {
 }
 
 
-export const validateRegister = [
+export const registerValidator = [
     body("username")
         .isString().withMessage("Username must be a string")
         .trim()
@@ -28,5 +28,17 @@ export const validateRegister = [
         .notEmpty().withMessage("Password is required")
         .isLength({ min: 8 }).withMessage("Password must be at least 8 characters long"),
 
-        validate
+    validate
+];
+
+export const loginValidator = [
+    body("email")
+        .notEmpty().withMessage("Email is required")
+        .isString().withMessage("Email must be a string")
+        .trim()
+        .isEmail().withMessage("A valid email is required"),
+    body("password")
+        .notEmpty().withMessage("Password is required")
+        .isString().withMessage("Password must be a string"),
+    validate
 ];
